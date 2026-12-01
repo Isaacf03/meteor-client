@@ -36,7 +36,7 @@ public class AddonManager {
 
                 @Override
                 public GithubRepo getRepo() {
-                    return new GithubRepo("MeteorDevelopment", "meteor-client");
+                    return new GithubRepo("Isaacf03", "meteor-client", "privacy-hardening", null);
                 }
 
                 @Override

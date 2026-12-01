@@ -81,14 +81,7 @@ public class TheAlteningAccount extends Account<TheAlteningAccount> implements T
 
     @Override
     public CompoundTag toTag() {
-        CompoundTag tag = new CompoundTag();
-
-        tag.putString("type", type.name());
-        tag.putString("name", name);
-        tag.putString("token", token);
-        tag.put("cache", cache.toTag());
-
-        return tag;
+        return super.toTag();
     }
 
     @Override

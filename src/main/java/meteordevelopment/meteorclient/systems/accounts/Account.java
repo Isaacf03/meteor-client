@@ -96,6 +96,8 @@ public abstract class Account<T extends Account<?>> implements ISerializable<T> 
         CompoundTag tag = new CompoundTag();
 
         tag.putString("type", type.name());
+        // Microsoft stores its refresh token in name; never serialize credential accounts.
+        if (type != AccountType.Cracked) return tag;
         tag.putString("name", name);
         tag.put("cache", cache.toTag());
 

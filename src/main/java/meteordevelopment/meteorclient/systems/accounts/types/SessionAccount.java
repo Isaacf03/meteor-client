@@ -34,9 +34,7 @@ public class SessionAccount extends Account<SessionAccount> implements TokenAcco
 
     @Override
     public CompoundTag toTag() {
-        CompoundTag tag = super.toTag();
-        tag.putString("token", accessToken);
-        return tag;
+        return super.toTag();
     }
 
     @Override

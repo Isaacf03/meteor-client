@@ -33,7 +33,7 @@ public class Swarm extends Module {
 
     private final Setting<String> ipAddress = sgGeneral.add(new StringSetting.Builder()
         .name("ip")
-        .description("The IP address of the host server.")
+        .description("Local host only. Both instances need the same METEOR_SWARM_SECRET environment variable.")
         .defaultValue("localhost")
         .visible(() -> mode.get() == Mode.Worker)
         .build()
@@ -52,7 +52,7 @@ public class Swarm extends Module {
     public SwarmWorker worker;
 
     public Swarm() {
-        super(Categories.Misc, "swarm", "Allows you to control multiple instances of Meteor from one central host.");
+        super(Categories.Misc, "swarm", "Controls instances on this computer only, using an authenticated local connection.");
     }
 
     @Override

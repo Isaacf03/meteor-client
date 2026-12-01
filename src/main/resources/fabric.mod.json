@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "name": "Meteor Client",
+  "name": "Meteor Client (Privacy Fork)",
   "id": "meteor-client",
   "version": "${version}",
-  "description": "Based utility mod.",
+  "description": "Local privacy fork: session-only accounts, no online-counter pings, authenticated local Swarm.",
   "authors": [
     "MineGame159",
     "squidoodly",
@@ -11,8 +11,8 @@
   ],
   "contact": {
     "homepage": "https://meteorclient.com",
-    "issues": "https://github.com/MeteorDevelopment/meteor-client/issues",
-    "sources": "https://github.com/MeteorDevelopment/meteor-client",
+    "issues": "https://github.com/Isaacf03/meteor-client/issues",
+    "sources": "https://github.com/Isaacf03/meteor-client/tree/privacy-hardening",
     "discord": "https://meteorclient.com/discord"
   },
   "license": "GPL-3.0",

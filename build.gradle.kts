@@ -272,3 +272,29 @@ publishing {
         }
     }
 }
+
+// Executable security regression tests, using synthetic credentials and loopback sockets only.
+val swarmSecurityTest = tasks.register<JavaExec>("swarmSecurityTest") {
+    dependsOn(tasks.testClasses)
+    classpath = sourceSets.test.get().runtimeClasspath
+    mainClass.set("meteordevelopment.meteorclient.systems.modules.misc.swarm.SwarmSecurityTest")
+    javaLauncher.set(javaToolchains.launcherFor { languageVersion.set(JavaLanguageVersion.of(25)) })
+}
+
+val accountPrivacyTest = tasks.register<JavaExec>("accountPrivacyTest") {
+    dependsOn(tasks.testClasses)
+    classpath = sourceSets.test.get().runtimeClasspath
+    mainClass.set("meteordevelopment.meteorclient.systems.accounts.AccountPrivacyTest")
+    javaLauncher.set(javaToolchains.launcherFor { languageVersion.set(JavaLanguageVersion.of(25)) })
+}
+
+tasks.check {
+    dependsOn(swarmSecurityTest, accountPrivacyTest)
+}
+
+tasks.test {
+    // These tests are executable integration programs, not JUnit tests.
+    // Keep `test` useful on its own as well as through `check` and `build`.
+    dependsOn(swarmSecurityTest, accountPrivacyTest)
+    failOnNoDiscoveredTests.set(false)
+}

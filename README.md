@@ -17,6 +17,42 @@
     <img src="https://img.shields.io/endpoint?url=https://ghloc.vercel.app/api/MeteorDevelopment/meteor-client/badge?filter=.java$&label=lines%20of%20code&color=blue" alt="GitHub lines of code"/>
 </div>
 
+## Privacy fork
+
+This fork starts from Meteor commit `f2fdbcb5bfd02375c11fdb415fb005fd923d0f38`.
+Modified by Isaacf03 on 2026-12-01. The upstream GPL-3.0 license and credits remain in place.
+It is an independent fork, not an official Meteor release or a malware-free certification.
+
+- Removed the automatic online-player counter requests, including the shutdown request.
+- Added accounts remain in memory for the current session. No account cache is written,
+  bulk account exports contain no credentials, and individual account serialization omits
+  credential fields. Re-add accounts after restarting; your launcher's normal login still works.
+- Startup removes the old `meteor-client/accounts.nbt` cache in this instance. This does not
+  erase older backups, exported profiles, clipboard history, or copies in other instances.
+  Review those separately if you previously saved credentials. Secure erasure is not promised.
+- Discord presence is no longer enabled automatically for new installations. An existing
+  user's explicit Discord setting is respected; it can be disabled in the module settings.
+- Swarm accepts only connections on this computer, with mutual HMAC-SHA256 authentication,
+  fresh challenges, constant-time proof checks and handshake read timeouts. Old clients and
+  remote addresses are refused. Both instances must have the same randomly generated
+  `METEOR_SWARM_SECRET` environment variable (at least 32 random characters) before launch.
+  It is never written to Meteor's settings or sent over the socket. Commands stay on loopback;
+  this is not an encrypted protocol for remote use. Swarm refuses to start without the secret.
+- The Gradle wrapper is checked against Gradle's official checksum; the distribution checksum
+  is pinned. This does not audit or freeze every transitive dependency.
+
+Minecraft authentication and requested online features still use the network, including cape
+images, profile lookups and GitHub update information. Add-ons run with the game's permissions
+and require their own review. This fork does not modify Minecraft's or the launcher's storage.
+
+### Validate the privacy changes
+
+Use JDK 25 and run `./gradlew build`. The `check` task also runs the executable
+`swarmSecurityTest` and `accountPrivacyTest` regression tests. Tests use synthetic credentials
+and local sockets, with no Minecraft login or public-server connection.
+The output JAR is named `meteor-client-privacy-<version>.jar`; use it in place of upstream
+Meteor in a separate Minecraft Java/Fabric instance. Do not load both copies together.
+
 ## Usage
 
 ### Building

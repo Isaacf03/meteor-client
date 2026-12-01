@@ -20,10 +20,10 @@ public class SwarmWorker extends Thread {
 
     public SwarmWorker(String ip, int port) {
         try {
-            socket = new Socket(ip, port);
+            socket = SwarmSecurity.connect(ip, port, SwarmSecurity.sharedKey());
         } catch (Exception e) {
             socket = null;
-            ChatUtils.warningPrefix("Swarm", "Server not found at %s on port %s.", ip, port);
+            ChatUtils.warningPrefix("Swarm", "Could not connect to local Swarm: %s", e.getMessage());
             e.printStackTrace();
         }
 

@@ -27,6 +27,8 @@ public class AccountsScreen extends WindowScreen {
 
     @Override
     public void initWidgets() {
+        add(theme.label("Added accounts last for this session only; login tokens are never saved."));
+
         // Accounts
         for (Account<?> account : Accounts.get()) {
             WAccount wAccount = add(theme.account(this, account)).expandX().widget();

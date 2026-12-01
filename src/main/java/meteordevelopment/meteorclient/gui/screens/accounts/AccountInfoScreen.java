@@ -36,7 +36,7 @@ public class AccountInfoScreen extends WindowScreen {
         copy.action = () -> mc.keyboardHandler.setClipboard(e.getToken());
 
         l.add(theme.label(tokenLabel));
-        l.add(theme.label(account.getType() == AccountType.Session ? "Click to copy Token" : e.getToken()).color(Color.GRAY)).pad(5);
+        l.add(theme.label("Token hidden; Copy puts it on your clipboard").color(Color.GRAY)).pad(5);
         l.add(copy);
     }
 }
